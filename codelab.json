@@ -1,0 +1,32 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2025-01-27T12:00:00+00:00",
+  "id": "php-first-tags-codelab",
+  "duration": 40,
+  "title": "Your First PHP Tags",
+  "summary": "Learn the fundamentals of PHP tags, syntax, and how to write your first PHP code",
+  "source": "php-first-tags-codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "codelab",
+    "php",
+    "web-development",
+    "programming"
+  ],
+  "tags": [
+    "php",
+    "tags",
+    "syntax",
+    "web-development",
+    "programming"
+  ],
+  "feedback": "https://github.com/your-repo",
+  "url": "php-first-tags-codelab"
+}
+

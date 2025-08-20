@@ -1,0 +1,676 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Your First PHP Tags</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success { color: #1e8e3e; }
+    .error { color: red; }
+    #done, #arrow-back { display: none !important; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid="" codelab-ga4id="" id="php-first-tags-codelab" title="Your First PHP Tags" environment="web" feedback-link="https://github.com/your-repo">
+    
+    <google-codelab-step label="Overview" duration="3">
+      <p>Welcome to your first PHP adventure! This codelab will introduce you to the fundamental building blocks of PHP - the tags that tell the web server "Hey, this is PHP code, please execute it!"</p>
+      
+      <p>PHP (Hypertext Preprocessor) is a server-side scripting language that powers millions of websites worldwide. Understanding PHP tags is your first step toward building dynamic web applications.</p>
+      
+      <p><strong>What you'll learn:</strong></p>
+      <ul>
+        <li>Understanding what PHP tags are and why we need them</li>
+        <li>Different types of PHP tags and when to use them</li>
+        <li>How to write your first PHP code</li>
+        <li>Mixing PHP with HTML</li>
+        <li>Best practices for PHP tag usage</li>
+        <li>Common mistakes to avoid</li>
+      </ul>
+      
+      <p><strong>Prerequisites:</strong></p>
+      <ul>
+        <li>Basic understanding of HTML</li>
+        <li>A web server with PHP support (like XAMPP, WAMP, or MAMP)</li>
+        <li>A text editor (VS Code, Sublime Text, or even Notepad)</li>
+        <li>Curiosity and enthusiasm to learn!</li>
+      </ul>
+    </google-codelab-step>
+
+    <google-codelab-step label="What Are PHP Tags?" duration="5">
+      <p>PHP tags are special markers that tell the web server "Everything between these markers is PHP code, not regular HTML." Think of them like a secret handshake between you and the server!</p>
+      
+      <h2 is-upgraded>Why Do We Need PHP Tags?</h2>
+      <p>When you write a PHP file, you're actually creating a mixed document that contains both HTML and PHP code. The server needs to know which parts to execute as PHP and which parts to send as plain HTML to the browser.</p>
+      
+      <p><strong>Here's what happens:</strong></p>
+      <ol>
+        <li>You write a file with both HTML and PHP</li>
+        <li>The web server reads the file</li>
+        <li>When it sees PHP tags, it executes the PHP code</li>
+        <li>The result of the PHP execution is inserted into the HTML</li>
+        <li>The final HTML is sent to the browser</li>
+      </ol>
+      
+      <h2 is-upgraded>Basic PHP Tag Structure</h2>
+      <p>The most common PHP tags look like this:</p>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // Your PHP code goes here
+?&gt;</code></pre>
+      
+      <p><strong>Breaking it down:</strong></p>
+      <ul>
+        <li><strong>&lt;?php</strong> - Opening tag (tells server "PHP code starts here")</li>
+        <li><strong>// Your PHP code goes here</strong> - The actual PHP code</li>
+        <li><strong>?&gt;</strong> - Closing tag (tells server "PHP code ends here")</li>
+      </ul>
+      
+      <h2 is-upgraded>Real-World Analogy</h2>
+      <p>Think of PHP tags like a translator at a meeting:</p>
+      <ul>
+        <li><strong>HTML</strong> is like speaking English to the browser</li>
+        <li><strong>PHP tags</strong> are like whispering to the translator (server)</li>
+        <li><strong>The translator</strong> processes your request and responds in English</li>
+        <li><strong>The browser</strong> only sees the final English (HTML) result</li>
+      </ul>
+    </google-codelab-step>
+
+    <google-codelab-step label="Your First PHP Code" duration="6">
+      <p>Now let's write your very first PHP code! We'll start simple and build up from there.</p>
+      
+      <h2 is-upgraded>Hello World - The Classic First Program</h2>
+      <p>Let's create the traditional "Hello, World!" program in PHP:</p>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    echo "Hello, World!";
+?&gt;</code></pre>
+      
+      <p><strong>What this does:</strong></p>
+      <ul>
+        <li><code>echo</code> is a PHP command that outputs text</li>
+        <li>The text "Hello, World!" will be displayed in the browser</li>
+        <li>The quotes around the text are important - they define a string</li>
+        <li>The semicolon (;) tells PHP "this command is finished"</li>
+      </ul>
+      
+      <h2 is-upgraded>Complete HTML File with PHP</h2>
+      <p>Let's create a complete HTML file that includes PHP:</p>
+      <pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First PHP Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome to PHP!&lt;/h1&gt;
+    
+    &lt;?php
+        echo "&lt;p&gt;This text was generated by PHP!&lt;/p&gt;&quot;;
+        echo "&lt;p&gt;Today is: " . date('Y-m-d') . "&lt;/p&gt;&quot;;
+    ?&gt;
+    
+    &lt;p&gt;This text is regular HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      
+      <p><strong>What you'll see in the browser:</strong></p>
+      <ul>
+        <li>A heading "Welcome to PHP!"</li>
+        <li>A paragraph "This text was generated by PHP!"</li>
+        <li>A paragraph showing today's date (dynamically generated)</li>
+        <li>A paragraph "This text is regular HTML."</li>
+      </ul>
+      
+      <h2 is-upgraded>Understanding the Output</h2>
+      <p>When you view this file in a browser through a web server:</p>
+      <ol>
+        <li>The server reads the file</li>
+        <li>It sees the PHP tags and executes the PHP code</li>
+        <li><code>echo "&lt;p&gt;This text was generated by PHP!&lt;/p&gt;&quot;</code> outputs HTML</li>
+        <li><code>date('Y-m-d')</code> gets the current date</li>
+        <li>The final HTML is sent to the browser</li>
+      </ol>
+      
+      <h2 is-upgraded>Try It Yourself!</h2>
+      <p>Create a file called <code>hello.php</code> with this content:</p>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    echo "Hello from PHP!";
+    echo "&lt;br&gt;&quot;;  // This creates a line break
+    echo "I'm learning PHP!";
+?&gt;</code></pre>
+      
+      <p>Save it in your web server's directory and open it in your browser. You should see both lines of text!</p>
+    </google-codelab-step>
+
+    <google-codelab-step label="Different Types of PHP Tags" duration="6">
+      <p>PHP offers several different ways to write tags. Each has its own use case and advantages.</p>
+      
+      <h2 is-upgraded>Standard PHP Tags (Recommended)</h2>
+      <p>These are the most common and recommended PHP tags:</p>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    echo "This is the standard way to write PHP";
+    $variable = "Hello";
+    echo $variable;
+?&gt;</code></pre>
+      
+      <p><strong>Advantages:</strong></p>
+      <ul>
+        <li>Works on all servers and configurations</li>
+        <li>Most widely supported</li>
+        <li>Clear and unambiguous</li>
+        <li>Recommended by PHP documentation</li>
+      </ul>
+      
+      <h2 is-upgraded>Short Tags (Not Always Available)</h2>
+      <p>Short tags are a shorter version, but they're not always enabled:</p>
+      <pre><code language="language-php" class="language-php">&lt;?
+    echo "This is a short tag";
+    echo "It's shorter but less reliable";
+?&gt;</code></pre>
+      
+      <p><strong>Important Notes:</strong></p>
+      <ul>
+        <li>May not work on all servers</li>
+        <li>Can conflict with XML processing</li>
+        <li>Not recommended for production code</li>
+        <li>Good for quick testing and learning</li>
+      </ul>
+      
+      <h2 is-upgraded>Short Echo Tags (PHP 5.4+)</h2>
+      <p>For simple output, you can use an even shorter version:</p>
+      <pre><code language="language-php" class="language-php">&lt;?= "This is a short echo tag" ?&gt;
+&lt;?= "It's equivalent to: &lt;?php echo 'text'; ?&gt;" ?&gt;</code></pre>
+      
+      <p><strong>What this does:</strong></p>
+      <ul>
+        <li><code>&lt;?=</code> is shorthand for <code>&lt;?php echo</code></li>
+        <li>Perfect for simple output statements</li>
+        <li>Makes code more readable in templates</li>
+        <li>Available in PHP 5.4 and later</li>
+      </ul>
+      
+      <h2 is-upgraded>ASP-Style Tags (Rarely Used)</h2>
+      <p>These tags mimic ASP (Active Server Pages) syntax:</p>
+      <pre><code language="language-php" class="language-php">&lt;%
+    echo "This is ASP-style syntax";
+    echo "Rarely used in modern PHP";
+%&gt;</code></pre>
+      
+      <p><strong>Note:</strong> These tags are deprecated and should not be used in new code.</p>
+      
+      <h2 is-upgraded>Real-World Example: Choosing the Right Tags</h2>
+      <p>Here's when to use each type:</p>
+      <pre><code language="language-php" class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;PHP Tag Examples&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;PHP Tag Examples&lt;/h1&gt;
+    
+    &lt;?php
+        // Use standard tags for complex logic
+        $currentTime = date('H:i:s');
+        $greeting = "Good ";
+        
+        if (date('H') &lt; 12) {
+            $greeting .= "morning";
+        } elseif (date('H') &lt; 18) {
+            $greeting .= "afternoon";
+        } else {
+            $greeting .= "evening";
+        }
+    ?&gt;
+    
+    &lt;p&gt;&lt;?= $greeting ?&gt;! The current time is &lt;?= $currentTime ?&gt;.&lt;/p&gt;
+    
+    &lt;?php
+        // More complex logic goes here
+        $dayOfWeek = date('l');
+        echo "&lt;p&gt;Today is $dayOfWeek.&lt;/p&gt;&quot;;
+    ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="Mixing PHP with HTML" duration="6">
+      <p>One of PHP's greatest strengths is how seamlessly it integrates with HTML. Let's explore different ways to combine them.</p>
+      
+      <h2 is-upgraded>Basic Mixing - PHP Inside HTML</h2>
+      <p>You can place PHP code anywhere within your HTML:</p>
+      <pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;PHP + HTML Mixing&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome to our website!&lt;/h1&gt;
+    
+    &lt;?php
+        $userName = "John";
+        $userAge = 25;
+    ?&gt;
+    
+    &lt;p&gt;Hello, &lt;?= $userName ?&gt;! You are &lt;?= $userAge ?&gt; years old.&lt;/p&gt;
+    
+    &lt;?php
+        if ($userAge >= 18) {
+            echo "&lt;p&gt;You are an adult.&lt;/p&gt;&quot;;
+        } else {
+            echo "&lt;p&gt;You are a minor.&lt;/p&gt;&quot;;
+        }
+    ?&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;Page generated on: &lt;?= date('Y-m-d H:i:s') ?&gt;&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      
+      <h2 is-upgraded>Conditional HTML with PHP</h2>
+      <p>Use PHP to conditionally show different HTML content:</p>
+      <pre><code language="language-php" class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Conditional Content&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;?php
+        $isLoggedIn = true;
+        $userRole = "admin";
+    ?&gt;
+    
+    &lt;header&gt;
+        &lt;h1&gt;My Website&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="home.php"&gt;Home&lt;/a&gt;
+            &lt;a href="about.php"&gt;About&lt;/a&gt;
+            
+            &lt;?php if ($isLoggedIn): ?&gt;
+                &lt;a href="profile.php"&gt;Profile&lt;/a&gt;
+                &lt;a href="logout.php"&gt;Logout&lt;/a&gt;
+            &lt;?php else: ?&gt;
+                &lt;a href="login.php"&gt;Login&lt;/a&gt;
+                &lt;a href="register.php"&gt;Register&lt;/a&gt;
+            &lt;?php endif; ?&gt;
+            
+            &lt;?php if ($userRole === "admin"): ?&gt;
+                &lt;a href="admin.php"&gt;Admin Panel&lt;/a&gt;
+            &lt;?php endif; ?&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;?php if ($isLoggedIn): ?&gt;
+            &lt;h2&gt;Welcome back!&lt;/h2&gt;
+            &lt;p&gt;You have access to all features.&lt;/p&gt;
+        &lt;?php else: ?&gt;
+            &lt;h2&gt;Welcome Guest!&lt;/h2&gt;
+            &lt;p&gt;Please log in to access all features.&lt;/p&gt;
+        &lt;?php endif; ?&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      
+      <h2 is-upgraded>Loops in HTML</h2>
+      <p>Generate repetitive HTML content using PHP loops:</p>
+      <pre><code language="language-php" class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;PHP Loops in HTML&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Product List&lt;/h1&gt;
+    
+    &lt;?php
+        $products = [
+            "Laptop" =&gt; 999.99,
+            "Mouse" =&gt; 25.50,
+            "Keyboard" =&gt; 75.00,
+            "Monitor" =&gt; 299.99
+        ];
+    ?&gt;
+    
+    &lt;table border="1"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Product&lt;/th&gt;
+                &lt;th&gt;Price&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;?php foreach ($products as $product =&gt; $price): ?&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;&lt;?= $product ?&gt;&lt;/td&gt;
+                    &lt;td&gt;$&lt;?= number_format($price, 2) ?&gt;&lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;?php endforeach; ?&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+    
+    &lt;h2&gt;Numbered List&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;?php for ($i = 1; $i &lt;= 5; $i++): ?&gt;
+            &lt;li&gt;Item number &lt;?= $i ?&gt;&lt;/li&gt;
+        &lt;?php endfor; ?&gt;
+    &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="Common Mistakes and Best Practices" duration="5">
+      <p>As you start writing PHP code, you'll encounter some common pitfalls. Let's learn how to avoid them and follow best practices.</p>
+      
+      <h2 is-upgraded>Common Mistakes to Avoid</h2>
+      <p>Here are some errors that beginners often make:</p>
+      
+      <h3 is-upgraded>1. Missing Semicolons</h3>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // ❌ Wrong - missing semicolon
+    echo "Hello World"
+    
+    // ✅ Correct - with semicolon
+    echo "Hello World";
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>2. Incorrect Tag Syntax</h3>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // ❌ Wrong - missing closing tag
+    echo "This will cause an error";
+    
+    // ❌ Wrong - incorrect opening tag
+    &lt;? echo "This might not work on all servers";
+    
+    // ✅ Correct - proper tags
+    echo "This will work everywhere";
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>3. Mixing Quotes Incorrectly</h3>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // ❌ Wrong - mismatched quotes
+    echo "This will cause a syntax error';
+    
+    // ✅ Correct - matching quotes
+    echo "This will work fine";
+    echo 'This also works fine';
+?&gt;</code></pre>
+      
+      <h2 is-upgraded>Best Practices</h2>
+      <p>Follow these guidelines for clean, maintainable code:</p>
+      
+      <h3 is-upgraded>1. Always Use Standard PHP Tags</h3>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // ✅ Recommended - standard tags
+    echo "This is the best practice";
+    
+    // ❌ Avoid - short tags
+    echo "This might not work everywhere";
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>2. Proper Indentation and Formatting</h3>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // ✅ Good formatting
+    if ($condition) {
+        echo "This is properly indented";
+        if ($nestedCondition) {
+            echo "Nested code is also indented";
+        }
+    }
+    
+    // ❌ Poor formatting
+    if($condition){
+    echo "This is hard to read";
+    if($nestedCondition){
+    echo "Very confusing";
+    }
+    }
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>3. Use Meaningful Variable Names</h3>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // ✅ Good variable names
+    $userName = "John";
+    $userAge = 25;
+    $isLoggedIn = true;
+    
+    // ❌ Poor variable names
+    $u = "John";
+    $a = 25;
+    $l = true;
+?&gt;</code></pre>
+      
+      <h2 is-upgraded>Security Considerations</h2>
+      <p>When outputting data to HTML, be careful about security:</p>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // ❌ Dangerous - could allow XSS attacks
+    $userInput = "&lt;script&gt;alert('Hacked!');&lt;/script&gt;";
+    echo $userInput;
+    
+    // ✅ Safe - HTML entities are escaped
+    $userInput = "&lt;script&gt;alert('Hacked!');&lt;/script&gt;";
+    echo htmlspecialchars($userInput);
+    
+    // ✅ Also safe - for simple text output
+    $userInput = "Hello World";
+    echo htmlspecialchars($userInput);
+?&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="Practice Examples" duration="6">
+      <p>Now let's practice with some real-world examples that combine everything you've learned!</p>
+      
+      <h2 is-upgraded>Example 1: Dynamic Greeting Page</h2>
+      <p>Create a page that shows different greetings based on the time of day:</p>
+      <pre><code language="language-php" class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Dynamic Greeting&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .greeting { font-size: 24px; color: #333; }
+        .time { color: #666; font-style: italic; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;?php
+        $hour = date('H');
+        $timeString = date('l, F j, Y \a\t g:i A');
+        
+        if ($hour &lt; 12) {
+            $greeting = "Good Morning!";
+            $color = "#FF6B6B";
+        } elseif ($hour &lt; 17) {
+            $greeting = "Good Afternoon!";
+            $color = "#4ECDC4";
+        } else {
+            $greeting = "Good Evening!";
+            $color = "#45B7D1";
+        }
+    ?&gt;
+    
+    &lt;h1 style="color: &lt;?= $color ?&gt;"&gt;&lt;?= $greeting ?&gt;&lt;/h1&gt;
+    &lt;p class="time"&gt;&lt;?= $timeString ?&gt;&lt;/p&gt;
+    
+    &lt;?php if ($hour &lt; 12): ?&gt;
+        &lt;p&gt;Have a wonderful morning! ☀️&lt;/p&gt;
+    &lt;?php elseif ($hour &lt; 17): ?&gt;
+        &lt;p&gt;Hope your afternoon is going well! 🌤️&lt;/p&gt;
+    &lt;?php else: ?&gt;
+        &lt;p&gt;Enjoy your evening! 🌙&lt;/p&gt;
+    &lt;?php endif; ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      
+      <h2 is-upgraded>Example 2: Simple Calculator</h2>
+      <p>Create a basic calculator that processes form input:</p>
+      <pre><code language="language-php" class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Simple Calculator&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .calculator { border: 2px solid #ccc; padding: 20px; width: 300px; }
+        input, select, button { margin: 5px; padding: 5px; }
+        .result { font-weight: bold; color: #333; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Simple Calculator&lt;/h1&gt;
+    
+    &lt;div class="calculator"&gt;
+        &lt;form method="POST"&gt;
+            &lt;input type="number" name="num1" placeholder="First number" required&gt;
+            &lt;select name="operation"&gt;
+                &lt;option value="+"&gt;+&lt;/option&gt;
+                &lt;option value="-"&gt;-&lt;/option&gt;
+                &lt;option value="*"&gt;×&lt;/option&gt;
+                &lt;option value="/"&gt;÷&lt;/option&gt;
+            &lt;/select&gt;
+            &lt;input type="number" name="num2" placeholder="Second number" required&gt;
+            &lt;button type="submit"&gt;Calculate&lt;/button&gt;
+        &lt;/form&gt;
+        
+        &lt;?php
+            if ($_POST) {
+                $num1 = $_POST['num1'];
+                $num2 = $_POST['num2'];
+                $operation = $_POST['operation'];
+                $result = 0;
+                $error = "";
+                
+                switch ($operation) {
+                    case '+':
+                        $result = $num1 + $num2;
+                        break;
+                    case '-':
+                        $result = $num1 - $num2;
+                        break;
+                    case '*':
+                        $result = $num1 * $num2;
+                        break;
+                    case '/':
+                        if ($num2 != 0) {
+                            $result = $num1 / $num2;
+                        } else {
+                            $error = "Cannot divide by zero!";
+                        }
+                        break;
+                }
+                
+                if ($error) {
+                    echo "&lt;p class='result' style='color: red;'&gt;$error&lt;/p&gt;";
+                } else {
+                    echo "&lt;p class='result'&gt;Result: $num1 $operation $num2 = $result&lt;/p&gt;";
+                }
+            }
+        ?&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      
+      <h2 is-upgraded>Example 3: Dynamic Navigation Menu</h2>
+      <p>Create a navigation menu that highlights the current page:</p>
+      <pre><code language="language-php" class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Dynamic Navigation&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; margin: 0; }
+        nav { background: #333; padding: 15px; }
+        nav a { color: white; text-decoration: none; padding: 10px 15px; margin: 0 5px; }
+        nav a:hover { background: #555; }
+        nav a.active { background: #4CAF50; }
+        .content { padding: 20px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;?php
+        $currentPage = "home"; // Change this to test different pages
+        
+        $menuItems = [
+            "home" =&gt; "Home",
+            "about" =&gt; "About",
+            "services" =&gt; "Services",
+            "contact" =&gt; "Contact"
+        ];
+    ?&gt;
+    
+    &lt;nav&gt;
+        &lt;?php foreach ($menuItems as $page =&gt; $title): ?&gt;
+            &lt;?php
+                $isActive = ($currentPage === $page) ? 'active' : '';
+                $href = $page . '.php';
+            ?&gt;
+            &lt;a href="&lt;?= $href ?&gt;" class="&lt;?= $isActive ?&gt;"&gt;
+                &lt;?= $title ?&gt;
+            &lt;/a&gt;
+        &lt;?php endforeach; ?&gt;
+    &lt;/nav&gt;
+    
+    &lt;div class="content"&gt;
+        &lt;h1&gt;Welcome to &lt;?= ucfirst($currentPage) ?&gt; Page&lt;/h1&gt;
+        &lt;p&gt;This is the &lt;?= $currentPage ?&gt; page content.&lt;/p&gt;
+        
+        &lt;?php if ($currentPage === "home"): ?&gt;
+            &lt;p&gt;Welcome to our website! This is the main page.&lt;/p&gt;
+        &lt;?php elseif ($currentPage === "about"): ?&gt;
+            &lt;p&gt;Learn more about our company and mission.&lt;/p&gt;
+        &lt;?php elseif ($currentPage === "services"): ?&gt;
+            &lt;p&gt;Explore the services we offer.&lt;/p&gt;
+        &lt;?php elseif ($currentPage === "contact"): ?&gt;
+            &lt;p&gt;Get in touch with us.&lt;/p&gt;
+        &lt;?php endif; ?&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="Next Steps" duration="2">
+      <h2 is-upgraded>What you've learned</h2>
+      <p>Congratulations! You've successfully learned the fundamentals of PHP tags and written your first PHP code. Here's what you've accomplished:</p>
+      <ul>
+        <li>Understanding what PHP tags are and why we need them</li>
+        <li>Writing your first PHP code with echo statements</li>
+        <li>Learning different types of PHP tags and when to use them</li>
+        <li>Mixing PHP with HTML seamlessly</li>
+        <li>Creating dynamic content with conditional statements</li>
+        <li>Following best practices and avoiding common mistakes</li>
+        <li>Building practical examples that combine all concepts</li>
+      </ul>
+      
+      <h2 is-upgraded>Continue learning</h2>
+      <p>Now that you understand PHP tags, here are some next steps to expand your knowledge:</p>
+      <ul>
+        <li>Learn about PHP variables and data types</li>
+        <li>Explore PHP functions and how to create reusable code</li>
+        <li>Study PHP arrays and how to work with collections of data</li>
+        <li>Learn about PHP forms and user input processing</li>
+        <li>Explore PHP sessions and cookies for user management</li>
+        <li>Study PHP database connectivity with MySQL</li>
+        <li>Learn about modern PHP frameworks like Laravel</li>
+      </ul>
+      
+      <h2 is-upgraded>Resources</h2>
+      <ul>
+        <li><a href="https://laracasts.com/series/php-for-beginners-2023-edition/episodes/3" target="_blank">Laracasts PHP for Beginners - Episode 3</a></li>
+        <li><a href="https://www.php.net/manual/en/" target="_blank">Official PHP Documentation</a></li>
+        <li><a href="https://www.w3schools.com/php/" target="_blank">W3Schools PHP Tutorial</a></li>
+        <li><a href="https://www.tutorialspoint.com/php/" target="_blank">TutorialsPoint PHP</a></li>
+      </ul>
+      
+      <p><strong>Happy coding with PHP! 🚀✨</strong></p>
+    </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+</body>
+</html>
+
